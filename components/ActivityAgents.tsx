@@ -129,7 +129,7 @@ function sessionTitle(session: SessionInfo): string {
 /** A subagent row's first line: the task it was given, else the session's title. */
 export function subagentTitle(session: SessionInfo): string {
   const relation = session.relation?.kind === "subagent" ? session.relation : null;
-  return relation?.description || sessionTitle(session);
+  return session.name || relation?.description || sessionTitle(session);
 }
 
 /** A row's icon: a person for the main agent, a bubble for a side chat, a robot for a subagent. */
@@ -231,7 +231,7 @@ function AgentRow({ session, sideTitle, main, selected, running, usage, onSelect
     ? t("agentSwitcher.main")
     : side
       ? sideTitle ?? t("agentSwitcher.sideChat")
-      : relation?.description || sessionTitle(session);
+      : session.name || relation?.description || sessionTitle(session);
   const profile = side ? t("agentSwitcher.sideChat") : relation?.profile ?? t("agentSwitcher.subagent");
   const model = usage?.model ? `${usage.model.provider}/${usage.model.modelId}` : null;
   const thinkingLevel = usage?.thinkingLevel && usage.thinkingLevel !== "off" ? usage.thinkingLevel : null;
@@ -379,7 +379,7 @@ export function ActivityAgents({
               const relation = session.relation?.kind === "subagent" ? session.relation : null;
               onToggleSubagentTab(
                 session.id,
-                relation?.description || relation?.profile || sessionTitle(session),
+                session.name || relation?.description || relation?.profile || sessionTitle(session),
                 session.relation?.kind === "side",
               );
             }}
